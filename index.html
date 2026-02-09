@@ -1,0 +1,389 @@
+<!-- 
+    ★ FIGMA HANDOFF / DESIGN SYSTEM TOKENS ★
+    
+    THEME: Urban Sports Shoe Store (Streetwear Style)
+    VISUAL STYLE: Bold, High Contrast, Dynamic
+
+    1. COLOR PALETTE
+       ----------------------------------------
+       - Primary Action:     #FF4500 (Inferno Orange - Buttons/Sale Tags)
+       - Primary Dark:       #111111 (Jet Black - Backgrounds/Text)
+       - Secondary Gray:     #F3F4F6 (Light Gray - Product Backgrounds)
+       - Accent White:       #FFFFFF (Cards/Text)
+       - Text Muted:         #9CA3AF (Gray-400)
+
+    2. TYPOGRAPHY
+       ----------------------------------------
+       - Headings: "Anton" (Condensed, Impactful, Uppercase)
+       - Body:     "Inter" (Clean, Modern, Readable)
+
+    3. COMPONENT STYLES
+       ----------------------------------------
+       - Product Cards: Clean background, image zoom on hover, quick add button
+       - Buttons: Sharp edges, uppercase text, high contrast
+       - Layout: Asymmetric grids, large imagery
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOCITY KICKS | Run The Streets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF4500',   /* Action Color */
+                            black: '#111111',    /* Main Dark */
+                            gray: '#F3F4F6',     /* Light BG */
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Anton"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111111;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF4500;
+        }
+
+        /* Hover Zoom Effect */
+        .zoom-img {
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .group:hover .zoom-img {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Fade Up Animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-brand-black font-body antialiased overflow-x-hidden">
+
+    <!-- Top Bar / Marquee -->
+    <div class="bg-brand-black text-white py-2 marquee-container font-bold text-xs uppercase tracking-widest">
+        <div class="marquee-content">
+            Free Shipping on Orders Over $150 — New Drops Every Friday — 30-Day Money Back Guarantee — Free Shipping on Orders Over $150 — New Drops Every Friday — 30-Day Money Back Guarantee
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-100 py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300" id="navbar">
+        <!-- Logo -->
+        <a href="#" class="font-display text-3xl md:text-4xl tracking-wide uppercase italic">
+            SHOESTATION<span class="text-brand-orange">.</span>
+        </a>
+
+        <!-- Menu -->
+        <div class="hidden md:flex gap-8 text-sm font-bold uppercase tracking-wider">
+            <a href="#new" class="hover:text-brand-orange transition-colors">New Arrivals</a>
+            <a href="#men" class="hover:text-brand-orange transition-colors">Men</a>
+            <a href="#women" class="hover:text-brand-orange transition-colors">Women</a>
+            <a href="#sale" class="text-brand-orange hover:text-black transition-colors">Sale</a>
+        </div>
+
+        <!-- Icons -->
+        <div class="flex items-center gap-6">
+            <button class="hover:text-brand-orange"><i class="fas fa-search text-lg"></i></button>
+            <button class="hover:text-brand-orange relative">
+                <i class="fas fa-shopping-bag text-lg"></i>
+                <span class="absolute -top-2 -right-2 bg-brand-orange text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">2</span>
+            </button>
+            <button class="md:hidden text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-brand-gray min-h-screen flex items-center pt-20 pb-20 overflow-hidden">
+        <!-- Big Text Background -->
+        <h1 class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 font-display text-[15vw] md:text-[20vw] text-white leading-none select-none drop-shadow-sm z-0">
+            AIRMAX
+        </h1>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
+            <!-- Text -->
+            <div class="order-2 md:order-1 fade-up">
+                <span class="bg-brand-orange text-white px-3 py-1 text-xs font-bold uppercase tracking-widest inline-block mb-4">Just Dropped</span>
+                <h2 class="font-display text-6xl md:text-8xl leading-[0.9] mb-6 uppercase">
+                    Defy <br> Gravity
+                </h2>
+                <p class="text-gray-600 text-lg mb-8 max-w-md">
+                    Engineered for the urban runner. The new Velocity X1 features our most responsive foam ever, delivering energy return with every step.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#shop" class="bg-brand-black text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-brand-orange transition-colors">
+                        Shop Now
+                    </a>
+                    <a href="#video" class="flex items-center gap-2 px-6 py-4 font-bold uppercase tracking-widest hover:text-brand-orange transition-colors">
+                        <i class="fas fa-play-circle text-2xl"></i> Watch Film
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="order-1 md:order-2 relative fade-up" style="transition-delay: 200ms;">
+                <!-- Decorative Elements -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-orange rounded-full filter blur-[100px] opacity-20"></div>
+                
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Red Sneaker" class="w-full h-auto transform rotate-[-15deg] drop-shadow-2xl hover:rotate-[-5deg] transition-transform duration-700 cursor-pointer">
+            </div>
+        </div>
+    </header>
+
+    <!-- Features / USP -->
+    <section class="border-y border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="flex flex-col items-center text-center fade-up">
+                <i class="fas fa-shipping-fast text-3xl mb-4 text-brand-orange"></i>
+                <h4 class="font-bold uppercase text-sm">Fast Delivery</h4>
+                <p class="text-xs text-gray-500 mt-1">Within 24 hours</p>
+            </div>
+            <div class="flex flex-col items-center text-center fade-up" style="transition-delay: 100ms;">
+                <i class="fas fa-undo text-3xl mb-4 text-brand-orange"></i>
+                <h4 class="font-bold uppercase text-sm">Free Returns</h4>
+                <p class="text-xs text-gray-500 mt-1">30-day policy</p>
+            </div>
+            <div class="flex flex-col items-center text-center fade-up" style="transition-delay: 200ms;">
+                <i class="fas fa-shield-alt text-3xl mb-4 text-brand-orange"></i>
+                <h4 class="font-bold uppercase text-sm">Authentic</h4>
+                <p class="text-xs text-gray-500 mt-1">100% Verified</p>
+            </div>
+            <div class="flex flex-col items-center text-center fade-up" style="transition-delay: 300ms;">
+                <i class="fas fa-tags text-3xl mb-4 text-brand-orange"></i>
+                <h4 class="font-bold uppercase text-sm">Best Prices</h4>
+                <p class="text-xs text-gray-500 mt-1">Price match guarantee</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid (New Arrivals) -->
+    <section id="new" class="py-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex justify-between items-end mb-12 fade-up">
+                <div>
+                    <h2 class="font-display text-4xl md:text-5xl uppercase">Trending Now</h2>
+                </div>
+                <a href="#" class="hidden md:block font-bold border-b-2 border-brand-black pb-1 hover:text-brand-orange hover:border-brand-orange transition-colors uppercase text-sm tracking-wider">View All</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+                
+                <!-- Product 1 -->
+                <div class="group fade-up">
+                    <div class="bg-brand-gray relative aspect-[4/5] mb-4 overflow-hidden">
+                        <span class="absolute top-4 left-4 bg-black text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider z-10">New</span>
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Shoe" class="w-full h-full object-cover zoom-img">
+                        <button class="absolute bottom-0 left-0 w-full bg-brand-orange text-white py-3 font-bold uppercase text-xs tracking-widest translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-lg uppercase leading-tight">Nike Air Force 1</h3>
+                    <p class="text-gray-500 text-sm mb-2">Men's Lifestyle</p>
+                    <span class="font-display text-xl">$120.00</span>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group fade-up" style="transition-delay: 100ms;">
+                    <div class="bg-brand-gray relative aspect-[4/5] mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Shoe" class="w-full h-full object-cover zoom-img">
+                        <button class="absolute bottom-0 left-0 w-full bg-brand-orange text-white py-3 font-bold uppercase text-xs tracking-widest translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-lg uppercase leading-tight">Puma RS-X</h3>
+                    <p class="text-gray-500 text-sm mb-2">Unisex Running</p>
+                    <span class="font-display text-xl">$110.00</span>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group fade-up" style="transition-delay: 200ms;">
+                    <div class="bg-brand-gray relative aspect-[4/5] mb-4 overflow-hidden">
+                        <span class="absolute top-4 left-4 bg-brand-orange text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider z-10">-20%</span>
+                        <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Shoe" class="w-full h-full object-cover zoom-img">
+                        <button class="absolute bottom-0 left-0 w-full bg-brand-orange text-white py-3 font-bold uppercase text-xs tracking-widest translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-lg uppercase leading-tight">Adidas Ultraboost</h3>
+                    <p class="text-gray-500 text-sm mb-2">Performance</p>
+                    <div class="flex gap-2 items-center">
+                        <span class="font-display text-xl text-brand-orange">$144.00</span>
+                        <span class="text-sm text-gray-400 line-through">$180.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="group fade-up" style="transition-delay: 300ms;">
+                    <div class="bg-brand-gray relative aspect-[4/5] mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Shoe" class="w-full h-full object-cover zoom-img">
+                        <button class="absolute bottom-0 left-0 w-full bg-brand-orange text-white py-3 font-bold uppercase text-xs tracking-widest translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-lg uppercase leading-tight">Nike Air Max 97</h3>
+                    <p class="text-gray-500 text-sm mb-2">Street Style</p>
+                    <span class="font-display text-xl">$170.00</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Banner -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <div class="relative h-96 group overflow-hidden cursor-pointer fade-up">
+                <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Lifestyle" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+                <div class="absolute bottom-8 left-8">
+                    <h3 class="font-display text-4xl text-white uppercase mb-2">Street Style</h3>
+                    <span class="text-white font-bold border-b border-white pb-1 uppercase text-xs tracking-widest">Shop Collection</span>
+                </div>
+            </div>
+
+            <div class="relative h-96 group overflow-hidden cursor-pointer fade-up">
+                <img src="https://images.unsplash.com/photo-1581888748626-2a3f240a6f9f?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Running" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+                <div class="absolute bottom-8 left-8">
+                    <h3 class="font-display text-4xl text-white uppercase mb-2">Performance</h3>
+                    <span class="text-white font-bold border-b border-white pb-1 uppercase text-xs tracking-widest">Shop Running</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="bg-brand-black text-white py-24 mt-12">
+        <div class="max-w-4xl mx-auto px-6 text-center fade-up">
+            <h2 class="font-display text-5xl md:text-6xl uppercase mb-6">Don't Miss The Drop</h2>
+            <p class="text-gray-400 mb-10 max-w-lg mx-auto">
+                Sign up for exclusive access to limited releases, restocks, and insider discounts. Get 10% off your first order.
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="ENTER YOUR EMAIL" class="flex-1 bg-transparent border-b border-gray-600 py-3 px-4 text-white placeholder-gray-500 outline-none focus:border-brand-orange uppercase text-sm font-bold">
+                <button type="button" class="bg-brand-orange text-white px-8 py-3 font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <a href="#" class="font-display text-2xl uppercase italic block mb-6">
+                    SHOESTATION<span class="text-brand-orange">.</span>
+                </a>
+                <p class="text-sm text-gray-500">
+                    Premium footwear for the modern athlete and street stylist. Designed in New York, worn worldwide.
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="font-bold uppercase text-sm mb-6">Shop</h4>
+                <ul class="space-y-3 text-sm text-gray-500">
+                    <li><a href="#" class="hover:text-black">New Arrivals</a></li>
+                    <li><a href="#" class="hover:text-black">Best Sellers</a></li>
+                    <li><a href="#" class="hover:text-black">Men</a></li>
+                    <li><a href="#" class="hover:text-black">Women</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold uppercase text-sm mb-6">Support</h4>
+                <ul class="space-y-3 text-sm text-gray-500">
+                    <li><a href="#" class="hover:text-black">Help Center</a></li>
+                    <li><a href="#" class="hover:text-black">Returns & Exchanges</a></li>
+                    <li><a href="#" class="hover:text-black">Shipping Info</a></li>
+                    <li><a href="#" class="hover:text-black">Track Order</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold uppercase text-sm mb-6">Follow Us</h4>
+                <div class="flex gap-4 text-xl text-gray-400">
+                    <a href="#" class="hover:text-brand-orange"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-brand-orange"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-brand-orange"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="hover:text-brand-orange"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 border-t border-gray-100 pt-8 uppercase tracking-wider">
+            <p>&copy; 2026 Velocity Kicks. All Rights Reserved.</p>
+            <div class="flex gap-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-black">Privacy Policy</a>
+                <a href="#" class="hover:text-black">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
